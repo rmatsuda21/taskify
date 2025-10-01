@@ -1,5 +1,77 @@
 .wrapper {
-  background-color: lightgray;
+  display: flex;
+  align-items: center;
+
+  position: relative;
+  color: black;
+  background-color: rgba(255, 172, 172, 0.8);
   border-radius: 4px;
-  padding: 10px;
+  padding: 8px 6px;
+
+  input[type="checkbox"] {
+    appearance: none;
+    position: relative;
+    aspect-ratio: 1 / 1;
+    height: 100%;
+    margin-right: 6px;
+  }
+
+  input[type="checkbox"]:before {
+    content: " ";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    border-radius: 4px;
+    border: 2px solid black;
+  }
+
+  input[type="checkbox"]:checked:before {
+    content: "✓";
+    background-color: green;
+  }
+
+  &:has(input:checked) {
+    background-color: rgba(172, 255, 172, 0.8);
+    text-decoration: line-through;
+  }
+
+  .controls,
+  > button {
+    display: none;
+  }
+
+  .controls {
+    flex-direction: row;
+    gap: 10px;
+
+    position: absolute;
+    right: 10px;
+  }
+
+  > button {
+    position: absolute;
+    right: 10px;
+  }
+}
+
+@media (min-width: 600px) {
+  .wrapper {
+    &:hover,
+    &:focus-visible {
+      .controls {
+        display: flex;
+      }
+
+      > button {
+        display: block;
+      }
+    }
+  }
 }

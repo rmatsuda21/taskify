@@ -1,37 +1,53 @@
-import { useDrag } from "react-dnd";
-import { useRef } from "react";
+// import { useDrag } from "react-dnd";
+// import { useRef } from "react";
 
-import { ItemTypes } from "../consts/ItemTypes";
+// import { ItemTypes } from "../consts/ItemTypes";
 import type { TaskType } from "../types/TaskType";
+import { useTodoContext } from "../context/TodoContext";
 
 import styles from "../styles/Task.module.css";
 
-export const Task = ({ id, status, title, description }: TaskType) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [{ isDragging }, drag] = useDrag(
-    () => ({
-      type: ItemTypes.TASK,
-      item: { id, status },
-      collect: (monitor) => ({
-        isDragging: !!monitor.isDragging(),
-      }),
-    }),
-    [id, status]
-  );
+type Props = {
+  task: TaskType;
+};
 
-  drag(ref);
+export const Task = ({ task }: Props) => {
+  const { actions } = useTodoContext();
+
+  // const isDragging = useRef<boolean>(false);
+  // const isMouseDown = useRef<boolean>(false);
+  //   const [{ isDragging }, drag] = useDrag(
+  //     () => ({
+  //       type: ItemTypes.TASK,
+  //       item: { id: task.id, status: task.status },
+  //       collect: (monitor) => ({
+  //         isDragging: !!monitor.isDragging(),
+  //       }),
+  //     }),
+  //     [task]
+  //   );
+
+  //   drag(ref);
   return (
-    <div
-      ref={ref}
-      className={styles.wrapper}
-      style={{
-        opacity: isDragging ? 0.5 : 1,
-        backgroundColor: isDragging ? "red" : undefined,
-        color: "black",
-      }}
-    >
-      <h3>{title}</h3>
-      <p>{description}</p>
+    <div tabIndex={0} className={styles.wrapper}>
+      <input
+        type="checkbox"
+        checked={task.completed}
+        onChange={() => actions.toggleComplete(task.id)}
+      />
+      <button tabIndex={-1} onClick={() => actions.removeTask(task.id)}>
+        Remove
+      </button>
+      <div className={styles.controls}>
+        <button tabIndex={-1} onClick={() => actions.moveTaskUp(task.id)}>
+          ↑
+        </button>
+        <button tabIndex={-1} onClick={() => actions.moveTaskDown(task.id)}>
+          ↓
+        </button>
+      </div>
+
+      <p>{task.title}</p>
     </div>
   );
 };
