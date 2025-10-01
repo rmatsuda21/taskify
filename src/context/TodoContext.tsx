@@ -50,8 +50,9 @@ export const TodoProvider = ({ children }: React.PropsWithChildren) => {
       const updatedTasks = prevTasks.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task
       );
-      localStorage.setItem("tasks", JSON.stringify(updatedTasks));
-      return updatedTasks;
+      const sortedTasks = sortTasks(updatedTasks, options.sortBy);
+      localStorage.setItem("tasks", JSON.stringify(sortedTasks));
+      return sortedTasks;
     });
   };
 
